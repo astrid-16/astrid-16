@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abdullah Hassan Langrial</title>
+<meta name="description" content="Resume of Abdullah Hassan Langrial: computer science student at Holyoke Community College, DJ and student manager at WCCH 103.5 FM.">
+<meta name="theme-color" content="#F2F4F8">
+<script>
+  /* Runs before the page paints, so the right theme shows with no flash. */
+  (function () {
+    var d = document.documentElement, t = null;
+    d.className += ' js';
+    try { t = localStorage.getItem('theme'); } catch (e) {}
+    if (!t && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) t = 'dark';
+    d.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F2F4F8; --surface:#FFFFFF; --ink:#141C2B; --muted:#536075; --rule:#D3D9E3; --signal:#D0112B; --tint:#E6EBF3;
+    --bar:5rem;
+    --display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;
+    --text:"Literata",Georgia,"Times New Roman",serif;
+    color-scheme:light;
+  }
+  :root[data-theme="dark"]{
+    --bg:#0D1420; --surface:#141D2D; --ink:#E8EDF5; --muted:#97A4B9; --rule:#27344C; --signal:#FF5A6A; --tint:#18233A;
+    color-scheme:dark;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--text);font-size:1.0625rem;line-height:1.65;transition:background-color .4s ease,color .4s ease}
+  a{color:var(--ink);text-underline-offset:.2em;text-decoration-thickness:1px;transition:color .2s}
+  a:hover{color:var(--signal)}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
+  .wrap{max-width:56rem;margin:0 auto;padding:0 1.5rem}
+
+  .skip{position:absolute;left:-999px;top:0}
+  .skip:focus{left:1rem;top:1rem;background:var(--ink);color:var(--bg);padding:.5rem .75rem;z-index:30}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:5rem 0 3.5rem}
+  h1{font-family:var(--display);font-weight:700;font-size:clamp(2.9rem,10.5vw,6.25rem);line-height:.96;letter-spacing:-.03em;margin:0 0 1.5rem}
+  h1 .w{display:inline-block;animation:focus 1.3s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i) * .16s)}
+  @keyframes focus{from{opacity:0;filter:blur(18px);transform:translateY(.1em)}to{opacity:1;filter:blur(0);transform:none}}
+  .lede{font-size:1.3rem;line-height:1.5;max-width:38rem;margin:0}
+  .meta{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 2.25rem;margin-top:2rem;font-family:var(--display);font-size:.98rem}
+  .status{display:inline-flex;align-items:center;gap:.65rem;margin:0;color:var(--muted)}
+  .dot{width:.65rem;height:.65rem;border-radius:50%;background:var(--muted);flex:none}
+  .status.live{color:var(--ink)}
+  .status.live .dot{background:var(--signal);animation:pulse 1.8s ease-out infinite}
+  @keyframes pulse{from{box-shadow:0 0 0 0 var(--signal)}to{box-shadow:0 0 0 .8rem transparent}}
+  .contact{display:flex;flex-wrap:wrap;align-items:center;gap:.25rem 1.1rem;margin:0;color:var(--muted)}
+  .copy{font:inherit;font-size:.85rem;color:var(--ink);background:transparent;border:1px solid var(--rule);border-radius:999px;padding:.15rem .7rem;cursor:pointer;transition:border-color .2s,background .2s}
+  .copy:hover{border-color:var(--ink)}
+
+  /* ---------- Tuner: sticky radio dial that doubles as navigation ---------- */
+  html:not(.js) .tuner{display:none}
+  .tuner{position:sticky;top:0;z-index:20;background:var(--bg);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);transition:background-color .4s ease}
+  @supports (background:color-mix(in srgb,red 50%,blue)){
+    .tuner{background:color-mix(in srgb,var(--bg) 84%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+  }
+  .tuner-inner{display:grid;grid-template-columns:8.5rem minmax(0,1fr) auto;align-items:center;gap:1.25rem;padding-top:.75rem;padding-bottom:.55rem}
+  .readout{grid-area:auto}
+  .freq{display:block;font-family:var(--display);font-weight:700;font-size:2rem;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .station{display:block;margin-top:.2rem;font-family:var(--display);font-size:.8rem;color:var(--muted);white-space:nowrap;transition:color .2s}
+  .station.tuned{color:var(--signal)}
+  .scale{position:relative;touch-action:pan-y;padding-top:8px}
+  .rail{position:relative;height:20px;border-bottom:1px solid var(--ink);cursor:ew-resize}
+  .ticks{position:absolute;left:0;right:0;bottom:0;border-right:1px solid var(--ink);pointer-events:none}
+  .minor{height:8px;background:repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 2.5%)}
+  .major{height:20px;background:repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 20%)}
+  .mark{position:absolute;left:77.5%;bottom:-4px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:var(--bg);border:1.5px solid var(--signal);pointer-events:none}
+  .needle{position:absolute;left:0;top:-8px;height:32px;width:2px;margin-left:-1px;background:var(--signal);pointer-events:none;will-change:transform}
+  .needle::before{content:"";position:absolute;top:-2px;left:50%;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:var(--signal)}
+  :root[data-theme="dark"] .needle{box-shadow:0 0 12px var(--signal)}
+  .stops{position:relative;height:1.5rem;margin-top:.45rem}
+  .stop{position:absolute;top:0;transform:translateX(-50%);padding:.1rem .3rem;font-family:var(--display);font-size:.82rem;color:var(--muted);text-decoration:none;white-space:nowrap;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}
+  .stop:hover{color:var(--ink)}
+  .stop.on{color:var(--ink);border-bottom-color:var(--signal)}
+  .theme{font-family:var(--display);font-size:.85rem;color:var(--ink);background:transparent;border:1px solid var(--rule);border-radius:999px;padding:.4rem .9rem;min-width:4.2rem;cursor:pointer;transition:border-color .2s}
+  .theme:hover{border-color:var(--ink)}
+
+  /* ---------- Sections ---------- */
+  main section{border-top:1px solid var(--rule);padding:3rem 0 1.25rem;scroll-margin-top:calc(var(--bar) + .5rem)}
+  main section:first-child{border-top:0}
+  .sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin:0 0 1.75rem}
+  h2{font-family:var(--display);font-weight:700;font-size:clamp(1.75rem,4vw,2.25rem);letter-spacing:-.02em;line-height:1.1;margin:0}
+  .mhz{font-family:var(--display);font-size:.95rem;color:var(--muted);font-variant-numeric:tabular-nums}
+  .mhz:empty{display:none}
+
+  .chips{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 2.25rem}
+  .chip{font-family:var(--display);font-size:.9rem;color:var(--ink);background:transparent;border:1px solid var(--rule);border-radius:999px;padding:.35rem 1rem;cursor:pointer;transition:background-color .25s,color .25s,border-color .25s}
+  .chip:hover{border-color:var(--ink)}
+  .chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+  /* Entries collapse smoothly when filtered out (grid rows animate 1fr to 0fr) */
+  .entry{display:grid;grid-template-rows:1fr;transition:grid-template-rows .55s cubic-bezier(.3,.7,.2,1),opacity .35s ease}
+  .entry.is-off{grid-template-rows:0fr;opacity:0}
+  .entry-clip{overflow:hidden;min-height:0}
+  .entry-body{display:grid;grid-template-columns:11rem minmax(0,1fr);gap:.2rem 2rem;padding:.2rem 0 2rem}
+  .js .entry-body{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+  .js .entry-body.in{opacity:1;transform:none}
+  .when{margin:0;padding-top:.2rem;color:var(--muted);font-size:.95rem;font-variant-numeric:tabular-nums;transition:color .25s}
+  h3{font-family:var(--display);font-weight:500;font-size:1.25rem;line-height:1.3;margin:0;transition:color .25s}
+  .entry-body:hover h3{color:var(--signal)}
+  .entry-body:hover .when{color:var(--ink)}
+  .where{margin:0 0 .4rem;color:var(--muted)}
+  .entry p{margin:0 0 .5rem;max-width:38rem}
+  .entry ul{margin:.2rem 0 0;padding-left:1.1rem;max-width:38rem}
+  .entry li{margin-bottom:.3rem}
+
+  footer{border-top:1px solid var(--rule);margin-top:1.5rem;padding:1.75rem 0 3.5rem;color:var(--muted);font-size:.95rem}
+  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 1.5rem}
+  footer p{margin:0}
+
+  @media (max-width:40rem){
+    .hero{padding:3rem 0 2.5rem}
+    .tuner-inner{grid-template-columns:1fr auto;grid-template-areas:"read theme" "scale scale";gap:.4rem 1rem;padding-top:.6rem}
+    .readout{grid-area:read;display:flex;align-items:baseline;gap:.7rem}
+    .station{margin-top:0}
+    .scale{grid-area:scale}
+    .theme{grid-area:theme}
+    .freq{font-size:1.6rem}
+    .stop{font-size:.75rem}
+    .entry-body{grid-template-columns:1fr;gap:0}
+    .when{padding-top:0;margin-bottom:.15rem}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    h1 .w{animation:none}
+    .status.live .dot{animation:none}
+    .js .entry-body{opacity:1;transform:none;transition:none}
+    .entry{transition:none}
+  }
+  @media print{
+    :root,:root[data-theme="dark"]{--bg:#fff;--surface:#fff;--ink:#000;--muted:#444;--rule:#bbb;--signal:#000;--tint:#eee}
+    body{font-size:10.5pt}
+    .tuner,.chips,.copy,.skip,.status,footer a{display:none}
+    .hero{padding:0 0 1rem}
+    h1 .w{animation:none}
+    a{color:inherit;text-decoration:none}
+    .entry,.entry.is-off{grid-template-rows:1fr !important;opacity:1 !important}
+    .js .entry-body{opacity:1 !important;transform:none !important}
+    .entry,main section{break-inside:avoid}
+  }
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hero">
+  <div class="wrap">
+    <h1><span class="w" style="--i:0">Abdullah</span> <span class="w" style="--i:1">Hassan</span> <span class="w" style="--i:2">Langrial</span></h1>
+    <p class="lede">Computer science student at Holyoke Community College. I help run the campus radio station, WCCH 103.5 FM, as a student manager, a DJ, and the director of Live From Studio B.</p>
+    <div class="meta">
+      <p class="status" id="status"><span class="dot" aria-hidden="true"></span><span id="status-text">Live Wednesdays, 1 to 2 pm Eastern on 103.5 FM</span></p>
+      <p class="contact">
+        <a href="mailto:abdullahhassan023@outlook.com" id="email">abdullahhassan023@outlook.com</a>
+        <button class="copy" id="copy" type="button">Copy</button>
+        <span>Westfield, Massachusetts</span>
+      </p>
+    </div>
+  </div>
+</header>
+
+<nav class="tuner" id="tuner" aria-label="Sections">
+  <div class="wrap tuner-inner">
+    <div class="readout">
+      <span class="freq" id="freq">88.0</span>
+      <span class="station" id="station">Intro</span>
+    </div>
+    <div class="scale">
+      <div class="rail" id="rail" aria-hidden="true">
+        <div class="ticks minor"></div>
+        <div class="ticks major"></div>
+        <div class="mark" title="WCCH 103.5 FM"></div>
+        <div class="needle" id="needle"></div>
+      </div>
+      <div class="stops" id="stops"></div>
+    </div>
+    <button class="theme" id="theme" type="button">Night</button>
+  </div>
+</nav>
+
+<main id="main">
+  <div class="wrap">
+
+    <!--
+      HOW TO UPDATE THIS PAGE
+      To add a job or school: copy one whole <article class="entry"> ... </article> block,
+      paste it at the top of its section, and change the text.
+      To remove one: delete the whole block.
+      In Experience, set data-cat to radio, work, or lead so the filter buttons sort it.
+      Section frequencies (data-freq) only control where each section sits on the dial.
+    -->
+
+    <section id="exp" data-station="Experience" data-freq="92.1" aria-labelledby="exp-h">
+      <div class="sec-head"><h2 id="exp-h">Experience</h2><span class="mhz" aria-hidden="true"></span></div>
+
+      <div class="chips" role="group" aria-label="Filter experience">
+        <button class="chip" type="button" data-cat="all" aria-pressed="true">All</button>
+        <button class="chip" type="button" data-cat="radio" aria-pressed="false">Radio</button>
+        <button class="chip" type="button" data-cat="work" aria-pressed="false">Work</button>
+        <button class="chip" type="button" data-cat="lead" aria-pressed="false">Leadership and research</button>
+      </div>
+
+      <article class="entry" data-cat="radio"><div class="entry-clip"><div class="entry-body">
+        <p class="when">Sep 2026 – present</p>
+        <div>
+          <h3>Student manager</h3>
+          <p class="where">WCCH 103.5 FM, Holyoke Community College (work study)</p>
+          <p>Student manager for the college radio station.</p>
+        </div>
+      </div></div></article>
+
+      <article class="entry" data-cat="radio"><div class="entry-clip"><div class="entry-body">
+        <p class="when">Feb 2026 – present</p>
+        <div>
+          <h3>Director, Live From Studio B</h3>
+          <p class="where">WCCH 103.5 FM, Holyoke Community College</p>
+          <p>Help produce, direct, and set up Live From Studio B recordings for the station.</p>
+        </div>
+      </div></div></article>
+
+      <article class="entry" data-cat="radio"><div class="entry-clip"><div class="entry-body">
+        <p class="when">Oct 2025 – present</p>
+        <div>
+          <h3>DJ</h3>
+          <p class="where">WCCH 103.5 FM, Holyoke Community College</p>
+          <p>Host a weekly show on Wednesdays from 1 to 2 pm. I play music and manage what goes on air during my slot.</p>
+        </div>
+      </div></div></article>
+
+      <article class="entry" data-cat="work"><div class="entry-clip"><div class="entry-body">
+        <p class="when">Nov 2025 – Oct 2026</p>
+        <div>
+          <h3>Seasonal sales associate</h3>
+          <p class="where">Hot Topic</p>
+        </div>
+      </div></div></article>
+
+      <article class="entry" data-cat="work"><div class="entry-clip"><div class="entry-body">
+        <p class="when">Sep 2025 – Dec 2025</p>
+        <div>
+          <h3>Storekeeper assistant</h3>
+          <p class="where">Holyoke Community College (work study)</p>
+          <ul>
+            <li>Delivered USPS, Amazon, and UPS packages.</li>
+            <li>Sorted incoming packages and mail.</li>
+            <li>Worked with the College Bookstore.</li>
+          </ul>
+        </div>
+      </div></div></article>
+
+      <article class="entry" data-cat="lead"><div class="entry-clip"><div class="entry-body">
+        <p class="when">Aug 2024 – Aug 2025</p>
+        <div>
+          <h3>Club president, STEM</h3>
+          <p class="where">SuperNova School, Islamabad</p>
+          <p>Served on the Student Council as president of a club. Held coding workshops with Hack Club.</p>
+        </div>
+      </div></div></article>
+
+      <article class="entry" data-cat="lead"><div class="entry-clip"><div class="entry-body">
+        <p class="when">Aug 2023 – Aug 2024</p>
+        <div>
+          <h3>Teaching assistant, Mathematics</h3>
+          <p class="where">SuperNova School, Islamabad</p>
+          <p>Supported AS-level students with questions and taught topics they felt weaker in.</p>
+        </div>
+      </div></div></article>
+
+      <article class="entry" data-cat="lead"><div class="entry-clip"><div class="entry-body">
+        <p class="when">Jan 2022 – Jan 2023</p>
+        <div>
+          <h3>Researcher</h3>
+          <p class="where">SuperNova School, Islamabad</p>
+          <p>Wrote a research paper on the link between social media use and rising social anxiety in adolescents. Organized and interpreted the data to draw conclusions, working to tight deadlines.</p>
+        </div>
+      </div></div></article>
+
+      <article class="entry" data-cat="lead"><div class="entry-clip"><div class="entry-body">
+        <p class="when">Feb 2021</p>
+        <div>
+          <h3>Volunteer and intern</h3>
+          <p class="where">World Wide Fund for Nature, Islamabad</p>
+          <p>Designed social media content to raise awareness about plastic pollution.</p>
+        </div>
+      </div></div></article>
+    </section>
+
+    <section id="edu" data-station="Education" data-freq="97.5" aria-labelledby="edu-h">
+      <div class="sec-head"><h2 id="edu-h">Education</h2><span class="mhz" aria-hidden="true"></span></div>
+
+      <article class="entry"><div class="entry-clip"><div class="entry-body">
+        <p class="when">Sep 2025 – May 2027 (expected)</p>
+        <div>
+          <h3>A.S. in Computer Science</h3>
+          <p class="where">Holyoke Community College</p>
+          <p>Coursework includes Programming Fundamentals I and Java Programming.</p>
+        </div>
+      </div></div></article>
+
+      <article class="entry"><div class="entry-clip"><div class="entry-body">
+        <p class="when">Jul 2024 – Aug 2024</p>
+        <div>
+          <h3>Secondary School Program</h3>
+          <p class="where">Harvard University, Massachusetts</p>
+          <p>Took the college course CHEM S-B, earning an A and 4 credits. Spent four weeks on campus working with classmates.</p>
+        </div>
+      </div></div></article>
+
+      <article class="entry"><div class="entry-clip"><div class="entry-body">
+        <p class="when">Jul 2024 – Aug 2024</p>
+        <div>
+          <h3>Pre-College Intensive</h3>
+          <p class="where">Tufts University, Massachusetts</p>
+          <p>Two-week course, Engineering Investigations, covering several branches of engineering with group projects.</p>
+        </div>
+      </div></div></article>
+
+      <article class="entry"><div class="entry-clip"><div class="entry-body">
+        <p class="when">Aug 2023 – Aug 2025</p>
+        <div>
+          <h3>A-levels</h3>
+          <p class="where">SuperNova School, Islamabad</p>
+          <p>AS-level results: A in Mathematics and Computer Science, B in Physics and Chemistry.</p>
+        </div>
+      </div></div></article>
+
+      <article class="entry"><div class="entry-clip"><div class="entry-body">
+        <p class="when">Aug 2020 – Aug 2023</p>
+        <div>
+          <h3>IGCSE</h3>
+          <p class="where">SuperNova School, Islamabad</p>
+          <p>A* in Mathematics, Computer Science, Physics, Chemistry, and Statistics. B in English, Additional Mathematics, and Islamiyat. C in Global Perspective.</p>
+        </div>
+      </div></div></article>
+    </section>
+
+    <section id="honors" data-station="Honors" data-freq="101.9" aria-labelledby="honors-h">
+      <div class="sec-head"><h2 id="honors-h">Honors and awards</h2><span class="mhz" aria-hidden="true"></span></div>
+
+      <article class="entry"><div class="entry-clip"><div class="entry-body">
+        <p class="when">2023 – 2025</p>
+        <div>
+          <h3>Scholarship</h3>
+          <p>50% scholarship for AS level and A2 level.</p>
+        </div>
+      </div></div></article>
+
+      <article class="entry"><div class="entry-clip"><div class="entry-body">
+        <p class="when">2024</p>
+        <div>
+          <h3>Module winner, Engineering</h3>
+          <p class="where">Beaconhouse Notions of Academia '24</p>
+          <p>Mappers Interstellus.</p>
+        </div>
+      </div></div></article>
+
+      <article class="entry"><div class="entry-clip"><div class="entry-body">
+        <p class="when">2025</p>
+        <div>
+          <h3>Module winner, Medical</h3>
+          <p class="where">Beaconhouse Notions of Academia '25</p>
+          <p>Blackwell's Labyrinth.</p>
+        </div>
+      </div></div></article>
+    </section>
+
+    <section id="skills" data-station="Skills" data-freq="106.1" aria-labelledby="skills-h">
+      <div class="sec-head"><h2 id="skills-h">Skills</h2><span class="mhz" aria-hidden="true"></span></div>
+
+      <article class="entry"><div class="entry-clip"><div class="entry-body">
+        <p class="when">Languages</p>
+        <div><p>Fluent in Urdu and English.</p></div>
+      </div></div></article>
+
+      <article class="entry"><div class="entry-clip"><div class="entry-body">
+        <p class="when">Programming</p>
+        <div><p>Java, studied in Programming Fundamentals I and Java Programming at HCC.</p></div>
+      </div></div></article>
+
+      <article class="entry"><div class="entry-clip"><div class="entry-body">
+        <p class="when">Working style</p>
+        <div><p>Clear writing and communication, strong organization across tasks and deadlines, comfortable adapting to changing situations, and quick to learn new tools and software.</p></div>
+      </div></div></article>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Last updated December 2026. To save a copy as a PDF, use your browser's Print option.</p>
+    <a href="#top">Back to top</a>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const root = document.documentElement;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- Show schedule (edit or switch off here) ---------- */
+  const SHOW = { enabled: true, day: 3, start: 13, end: 14 }; // day: 0 = Sunday ... 3 = Wednesday; hours in Eastern time
+
+  /* ---------- Theme ---------- */
+  const themeBtn = document.getElementById('theme');
+  const themeMeta = document.querySelector('meta[name="theme-color"]');
+  function applyTheme(t) {
+    root.setAttribute('data-theme', t);
+    themeBtn.textContent = t === 'dark' ? 'Day' : 'Night';
+    themeBtn.setAttribute('aria-label', t === 'dark' ? 'Switch to day mode' : 'Switch to night mode');
+    if (themeMeta) themeMeta.content = t === 'dark' ? '#0D1420' : '#F2F4F8';
+  }
+  applyTheme(root.getAttribute('data-theme') || 'light');
+  themeBtn.addEventListener('click', () => {
+    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+  });
+
+  /* ---------- Copy email ---------- */
+  const copyBtn = document.getElementById('copy');
+  copyBtn.addEventListener('click', async () => {
+    const email = document.getElementById('email').textContent.trim();
+    try {
+      await navigator.clipboard.writeText(email);
+      copyBtn.textContent = 'Copied';
+    } catch (e) {
+      copyBtn.textContent = 'Select to copy';
+    }
+    setTimeout(() => { copyBtn.textContent = 'Copy'; }, 1800);
+  });
+
+  /* ---------- On-air status ---------- */
+  const statusEl = document.getElementById('status');
+  const statusText = document.getElementById('status-text');
+  const DAYS = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+  function updateStatus() {
+    if (!SHOW.enabled) { statusEl.remove(); return; }
+    let day, hour;
+    try {
+      const parts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', weekday: 'short', hour: 'numeric', hour12: false }).formatToParts(new Date());
+      day = DAYS[parts.find(p => p.type === 'weekday').value];
+      hour = parseInt(parts.find(p => p.type === 'hour').value, 10) % 24;
+    } catch (e) { return; }
+    const live = day === SHOW.day && hour >= SHOW.start && hour < SHOW.end;
+    statusEl.classList.toggle('live', live);
+    if (live) statusText.textContent = 'On air now on 103.5 FM';
+    else if (day === SHOW.day && hour < SHOW.start) statusText.textContent = 'On air today at 1 pm Eastern on 103.5 FM';
+    else statusText.textContent = 'Live Wednesdays, 1 to 2 pm Eastern on 103.5 FM';
+  }
+  if (statusEl) { updateStatus(); setInterval(updateStatus, 30000); }
+
+  /* ---------- Experience filters ---------- */
+  const chips = [...document.querySelectorAll('.chip')];
+  const expEntries = [...document.querySelectorAll('#exp .entry')];
+  chips.forEach(chip => chip.addEventListener('click', () => {
+    chips.forEach(c => c.setAttribute('aria-pressed', String(c === chip)));
+    const cat = chip.dataset.cat;
+    expEntries.forEach(entry => {
+      const show = cat === 'all' || entry.dataset.cat === cat;
+      entry.classList.toggle('is-off', !show);
+      entry.toggleAttribute('inert', !show);
+    });
+  }));
+
+  /* ---------- Reveal entries as they scroll into view ---------- */
+  const bodies = [...document.querySelectorAll('.entry-body')];
+  if ('IntersectionObserver' in window && !reduce) {
+    const io = new IntersectionObserver(items => {
+      items.forEach(item => {
+        if (item.isIntersecting) { item.target.classList.add('in'); io.unobserve(item.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    bodies.forEach(b => io.observe(b));
+  } else {
+    bodies.forEach(b => b.classList.add('in'));
+  }
+
+  /* ---------- Tuner: the needle follows scroll, and can be dragged ---------- */
+  const tuner = document.getElementById('tuner');
+  const rail = document.getElementById('rail');
+  const needle = document.getElementById('needle');
+  const freqEl = document.getElementById('freq');
+  const stationEl = document.getElementById('station');
+  const stopsEl = document.getElementById('stops');
+  const secs = [...document.querySelectorAll('[data-station]')];
+  const F_MIN = 88, F_MAX = 108, WCCH = 103.5;
+
+  secs.forEach(s => {
+    const a = document.createElement('a');
+    a.className = 'stop';
+    a.href = '#' + s.id;
+    a.textContent = s.dataset.station;
+    a.style.left = ((+s.dataset.freq - F_MIN) / (F_MAX - F_MIN) * 100) + '%';
+    stopsEl.appendChild(a);
+    s.querySelector('.mhz').textContent = s.dataset.freq + ' FM';
+  });
+  const stopLinks = [...stopsEl.children];
+
+  let anchors = [];
+  function computeAnchors() {
+    const bar = tuner.offsetHeight;
+    root.style.setProperty('--bar', bar + 'px');
+    const max = Math.max(1, root.scrollHeight - innerHeight);
+    const pts = [{ y: 0, f: F_MIN, name: 'Intro' }];
+    secs.forEach(s => pts.push({
+      y: s.getBoundingClientRect().top + scrollY - bar - 16,
+      f: +s.dataset.freq,
+      name: s.dataset.station
+    }));
+    const lastY = pts[pts.length - 1].y;
+    const limit = max * 0.94;
+    if (lastY > limit) {
+      const k = limit / lastY;
+      pts.forEach((p, i) => { if (i > 0) p.y *= k; });
+    }
+    pts.push({ y: max, f: F_MAX, name: pts[pts.length - 1].name });
+    for (let i = 1; i < pts.length; i++) if (pts[i].y <= pts[i - 1].y) pts[i].y = pts[i - 1].y + 1;
+    anchors = pts;
+  }
+  function fAt(y) {
+    if (y <= anchors[0].y) return anchors[0].f;
+    for (let i = 1; i < anchors.length; i++) {
+      if (y <= anchors[i].y) {
+        const a = anchors[i - 1], b = anchors[i];
+        return a.f + (b.f - a.f) * (y - a.y) / (b.y - a.y);
+      }
+    }
+    return F_MAX;
+  }
+  function yAt(f) {
+    for (let i = 1; i < anchors.length; i++) {
+      if (f <= anchors[i].f) {
+        const a = anchors[i - 1], b = anchors[i];
+        return a.y + (b.y - a.y) * (f - a.f) / (b.f - a.f);
+      }
+    }
+    return anchors[anchors.length - 1].y;
+  }
+
+  let target = F_MIN, cur = reduce ? F_MIN : F_MAX, active = 0, raf = 0, last = 0, dragging = false, shownName = '';
+  function setActive(y) {
+    let idx = 0;
+    for (let i = 1; i < anchors.length - 1; i++) if (anchors[i].y <= y + 80) idx = i;
+    if (idx !== active) {
+      active = idx;
+      stopLinks.forEach((l, i) => l.classList.toggle('on', i === idx - 1));
+    }
+  }
+  function paint() {
+    const w = rail.clientWidth;
+    needle.style.transform = 'translateX(' + ((cur - F_MIN) / (F_MAX - F_MIN) * w) + 'px)';
+    freqEl.textContent = cur.toFixed(1);
+    const tuned = Math.abs(cur - WCCH) < 0.4;
+    const name = tuned ? 'WCCH 103.5 FM' : anchors[active].name;
+    if (name !== shownName) {
+      shownName = name;
+      stationEl.textContent = name;
+      stationEl.classList.toggle('tuned', tuned);
+    }
+  }
+  function frame(now) {
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    cur += (target - cur) * (1 - Math.exp(-dt * (dragging ? 16 : 6)));
+    if (Math.abs(target - cur) < 0.005) { cur = target; raf = 0; } else raf = requestAnimationFrame(frame);
+    paint();
+  }
+  function kick() {
+    if (reduce) { cur = target; paint(); return; }
+    if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); }
+  }
+  function onScroll() {
+    target = fAt(scrollY);
+    setActive(scrollY);
+    kick();
+  }
+
+  /* Drag or click the dial to scrub through the page */
+  function scrub(e) {
+    const r = rail.getBoundingClientRect();
+    const p = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+    scrollTo({ top: yAt(F_MIN + p * (F_MAX - F_MIN)), behavior: 'instant' });
+  }
+  rail.addEventListener('pointerdown', e => {
+    dragging = true;
+    rail.setPointerCapture(e.pointerId);
+    scrub(e);
+  });
+  rail.addEventListener('pointermove', e => { if (dragging) scrub(e); });
+  ['pointerup', 'pointercancel'].forEach(t => rail.addEventListener(t, () => { dragging = false; }));
+
+  computeAnchors();
+  target = fAt(scrollY);
+  setActive(scrollY);
+  shownName = '';
+  paint();
+  kick();
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', () => { computeAnchors(); onScroll(); });
+  addEventListener('load', () => { computeAnchors(); onScroll(); });
+  if ('ResizeObserver' in window) new ResizeObserver(() => { computeAnchors(); onScroll(); }).observe(document.body);
+})();
+</script>
+</body>
+</html>
